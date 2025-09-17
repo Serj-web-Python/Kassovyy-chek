@@ -1,0 +1,43 @@
+lists = ["ёлка","шар","гирлянда","игрушка","мешура"]
+price = [200,100,300,50,20]
+basket = []
+cena_za_1 = []
+cena = []
+revenue = 0
+
+while True:
+    print(f"Список товаров: {lists}")
+    cashier = input("Выбирите товар из списка, для завершения напишите 'итог'': ").lower()
+    if cashier == "итог":
+        print("        Кассовый чек\n"
+              "Список товаров:")
+        for i in range(len(basket)):
+            print(f"{basket[i]} - {cena_za_1[i]}p.шт. x {int(cena[i]/cena_za_1[i])}шт. - {cena[i]}р.")
+        if sum(cena) >= 1000:
+            revenue += sum(cena)-(sum(cena)*0.1)
+            print(f"Цена со скидкой 10%: {sum(cena)-(sum(cena)*0.1)} р.")
+        else:
+            revenue += sum(cena)
+            print(f"итого: {sum(cena)} р.")
+        break
+
+    elif cashier not in lists:
+        print("Такого товара нет")
+        cashier = input("Выбирите товар из списка<, для завершения напишите 'итог': ").lower()
+    elif cashier in lists:
+        index_p = lists.index(cashier)
+        colichestvo = input("Выбирите кол-во: ")
+        if colichestvo.isdigit():
+            colichestvo = int(colichestvo)
+            if colichestvo > 1:
+                basket.append(lists[index_p])
+                cena_za_1.append(price[index_p])
+                cena.append(price[index_p] * colichestvo)
+            elif colichestvo == 1:
+                basket.append(lists[index_p])
+                cena_za_1.append(price[index_p])
+                cena.append(price[index_p])
+            else:
+                print("Неверное кол-во")
+        else:
+            print("Неверный ввод")
